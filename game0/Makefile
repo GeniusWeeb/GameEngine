@@ -46,18 +46,18 @@ LINKDIR:= $(LINKDIR) -L $(SFML_PATH)/lib
 
 ######
 
-GAMESRC= \
+SOURCES = $(wildcard src/*.cpp)
+OBJECTS  = $(SOURCES:.cpp=.o)
 
-GAME= game.cpp
 EXECUTABLE= game
-OBJECTS= $(GAMESRC:.cpp=.o)
+
 
 .PHONY: all clean
 
 all: $(EXECUTABLE) Makefile
 
-$(EXECUTABLE): $(OBJECTS) $(GAME) $(GAMESRC) 
-	$(CC) $(CFLAGS) $(GAME) $(OBJECTS) -o $@ $(INCDIR) $(LINKDIR) $(LINKLIB) 
+$(EXECUTABLE): $(OBJECTS) 
+	$(CC) $(CFLAGS) $(OBJECTS) -o $@ $(INCDIR) $(LINKDIR) $(LINKLIB)
 
 .cpp.o: 
 	$(CC) $(CFLAGS) -c $< -o $@ $(INCDIR)
